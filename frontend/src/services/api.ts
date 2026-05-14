@@ -131,8 +131,14 @@ const buildMockRun = (sessionId: string): RunResponse => ({
 
 const isNetworkError = (error: unknown) => error instanceof TypeError
 
+const buildApiUrl = (path: string) => {
+  const baseUrl = API_BASE_URL.replace(/\/$/, '')
+  const normalizedPath = path.startsWith('/') ? path : `/${path}`
+  return `${baseUrl}${normalizedPath}`
+}
+
 const requestJson = async <T>(path: string, options?: RequestInit) => {
-  const response = await fetch(`${API_BASE_URL}${path}`, options)
+  const response = await fetch(buildApiUrl(path), options)
   const contentType = response.headers.get('content-type') ?? ''
   const isJson = contentType.includes('application/json')
   const data = isJson ? await response.json() : await response.text()
