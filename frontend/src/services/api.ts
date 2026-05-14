@@ -173,7 +173,7 @@ export const getHealth = async () => {
   }
 
   try {
-    return await requestJson<HealthResponse>('/health')
+    return await requestJson<HealthResponse>('health')
   } catch (error) {
     if (SHOULD_MOCK_ON_FAILURE && isNetworkError(error)) {
       return { status: 'ok', llm_provider: 'mock' }
